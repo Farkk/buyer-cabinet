@@ -1,0 +1,18 @@
+# Локальные рабочие деревья
+/.worktrees/
+
+# Зависимости и результаты сборки
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Локальная конфигурация
+.env
+.env.*
+!.env.example
+.vercel/
+.idea/
+.DS_Store
+Thumbs.db
