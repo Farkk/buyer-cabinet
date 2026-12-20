@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка № 853933 · Кабинет покупателя</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../design/invoice-local.js"></script>
+  <script defer src="order.js"></script>
+</head>
+<body>
+  <!-- Tabler Icons, MIT. Лицензия в ../design/assets/Tabler-LICENSE.txt -->
+  <svg class="sprite" aria-hidden="true" width="0" height="0">
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></symbol>
+    <symbol id="truck" viewBox="0 0 24 24"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5" /></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 7v5l3 3" /></symbol>
+    <symbol id="building-skyscraper" viewBox="0 0 24 24"><path d="M3 21l18 0" /><path d="M5 21v-14l8 -4v18" /><path d="M19 21v-10l-6 -4" /><path d="M9 9l0 .01" /><path d="M9 12l0 .01" /><path d="M9 15l0 .01" /><path d="M9 18l0 .01" /></symbol>
+    <symbol id="chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6" /></symbol>
+    <symbol id="info-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 9h.01" /><path d="M11 12h1v4h1" /></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></symbol>
+    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 5l0 14" /><path d="M18 13l-6 6" /><path d="M6 13l6 6" /></symbol>
+    <symbol id="file-invoice" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M9 7l1 0" /><path d="M9 13l6 0" /><path d="M13 17l2 0" /></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /><path d="M7 11l5 5l5 -5" /><path d="M12 4l0 12" /></symbol>
+    <symbol id="menu-2" viewBox="0 0 24 24"><path d="M4 6l16 0" /><path d="M4 12l16 0" /><path d="M4 18l16 0" /></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></symbol>
+    <symbol id="layout-sidebar-left-collapse" viewBox="0 0 24 24"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /><path d="M9 4v16" /><path d="M15 10l-2 2l2 2" /></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></symbol>
+    <symbol id="layout-dashboard" viewBox="0 0 24 24"><path d="M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" /><path d="M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" /><path d="M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" /><path d="M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" /></symbol>
+    <symbol id="list-details" viewBox="0 0 24 24"><path d="M13 5h8" /><path d="M13 9h5" /><path d="M13 15h8" /><path d="M13 19h5" /><path d="M3 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /><path d="M3 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /></symbol>
+    <symbol id="progress-check" viewBox="0 0 24 24"><path d="M10 20.777a8.942 8.942 0 0 1 -2.48 -.969" /><path d="M14 3.223a9.003 9.003 0 0 1 0 17.554" /><path d="M4.579 17.093a8.961 8.961 0 0 1 -1.227 -2.592" /><path d="M3.124 10.5c.16 -.95 .468 -1.85 .9 -2.675l.169 -.305" /><path d="M6.907 4.579a8.954 8.954 0 0 1 3.093 -1.356" /><path d="M9 12l2 2l4 -4" /></symbol>
+    <symbol id="chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6" /></symbol>
+    <symbol id="chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6" /></symbol>
+    <symbol id="package" viewBox="0 0 24 24"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /><path d="M12 12l8 -4.5" /><path d="M12 12l0 9" /><path d="M12 12l-8 -4.5" /><path d="M16 5.25l-8 4.5" /></symbol>
+    <symbol id="receipt" viewBox="0 0 24 24"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" /></symbol>
+    <symbol id="clipboard-check" viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" /><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z" /><path d="M9 14l2 2l4 -4" /></symbol>
+  </svg>
+  <header class="masthead">
+    <button id="open-menu" aria-label="Меню заявки" aria-expanded="false" aria-controls="sections"><svg class="icon" aria-hidden="true"><use href="#menu-2"></use></svg></button>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true" width="34" height="34">
+        <path fill="#00A99D" d="M18 1 33 9.5 18 18 3 9.5Z"/>
+        <path fill="#00897F" d="M2 12 16.8 20.4V35L2 26.6Z"/>
+        <path fill="#005D58" d="M34 12 19.2 20.4V35L34 26.6Z"/>
+        <path fill="#FFF" d="M10.5 5.25 25.5 13.75 28 12.35 13 3.85Z"/>
+      </svg>
+      <span>Кабинет<span class="brand-suffix"> покупателя</span></span>
+    </div>
+    <div id="wide-search">
+      <form role="search" id="search-form">
+        <label for="query">В заявке</label>
+        <input id="query" type="search" aria-label="Поиск по названию или артикулу" placeholder="Название товара или артикул" autocomplete="off">
+        <button aria-label="Найти товары"><svg class="icon" aria-hidden="true"><use href="#search"></use></svg></button>
+      </form>
+    </div>
+    <div id="account">
+      <button id="company" aria-controls="requisites" aria-expanded="false" aria-label="Реквизиты плательщика">
+        <span class="avatar" aria-hidden="true">УП</span><span class="account-name">Реквизиты</span><svg class="icon" aria-hidden="true"><use href="#chevron-down"></use></svg>
+      </button>
+      <section id="requisites" aria-labelledby="payer-title" hidden>
+      <h2 id="payer-title">Реквизиты плательщика</h2>
+      <p class="org-title">ООО Учебный покупатель</p>
+      <dl>
+        <div><dt>ИНН</dt><dd>0000000000</dd></div>
+        <div><dt>КПП</dt><dd>000000000</dd></div>
+        <div><dt>Адрес</dt><dd>Учебный адрес, дом 0</dd></div>
+        <div><dt>Электронная почта</dt><dd>buyer@example.com</dd></div>
+      </dl>
+      <p class="note"><svg class="icon" aria-hidden="true"><use href="#info-circle"></use></svg>Реквизиты учебные. Использовать их для платежей нельзя.</p>
+    </section>
+  </div>
+  </header>
+  <div class="workspace">
+    <aside id="sections" aria-label="Навигация по заявке">
+      <div class="org"><svg class="icon" aria-hidden="true"><use href="#building-skyscraper"></use></svg><span>ООО Учебный покупатель</span></div>
+      <div id="compact-search"></div>
+      <nav aria-label="Разделы заявки">
+        <a href="#overview" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#layout-dashboard"></use></svg>Обзор заявки</a>
+        <a href="#steps"><svg class="icon" aria-hidden="true"><use href="#progress-check"></use></svg>Ход обработки</a>
+        <a href="#invoice"><svg class="icon" aria-hidden="true"><use href="#receipt"></use></svg>Счёт и оплата</a>
+        <a href="#items-title"><svg class="icon" aria-hidden="true"><use href="#package"></use></svg>Позиции заявки<span>10</span></a>
+        <a href="#pending"><svg class="icon" aria-hidden="true"><use href="#clock"></use></svg>Ожидают подбора<span>1</span></a>
+      </nav>
+    </aside>
+    <main>
+      <div class="pagebar">
+        <button id="collapse" aria-label="Свернуть меню" aria-controls="sections" aria-expanded="true" title="Свернуть меню"><svg class="icon" aria-hidden="true"><use href="#layout-sidebar-left-collapse"></use></svg></button>
+        <h1><span class="wide-heading">Детали заявки</span><span class="mobile-heading">Заявка № 853933</span></h1>
+        <p class="mobile-company">ООО Учебный покупатель</p>
+        <a class="download" href="../design/assets/invoice-demo.pdf" download="invoice-demo.pdf" aria-describedby="bill-note"><svg class="icon" aria-hidden="true"><use href="#download"></use></svg>Скачать счёт (PDF)</a>
+        </div>
+      <div class="panel summary" id="overview" tabindex="-1" aria-label="Сводка по заявке">
+      <dl class="facts">
+        <div class="ident"><dt>Номер заявки</dt><dd>№ 853933</dd></div>
+        <div id="amount-slot"><dt>Сумма счёта</dt><dd class="amount"><span id="sum">131 786 ₽</span></dd></div>
+        <div><dt>Статус заявки</dt><dd class="status ready" id="stage-title">Часть предложения готова</dd></div>
+        <div><dt>Оплата счёта</dt><dd class="status unpaid">Не оплачен</dd></div>
+      </dl>
+      <section class="progress" aria-labelledby="process-title">
+        <h2 id="process-title">Подобрано 9 из 10 позиций</h2>
+        <div class="timeline">
+          <ol class="track" aria-label="Обработка заявки">
+            <li class="done"><svg class="icon" aria-hidden="true"><use href="#check"></use></svg><span class="sr">Заявка получена, пройдено</span></li>
+            <li class="done"><svg class="icon" aria-hidden="true"><use href="#check"></use></svg><span class="sr">Подбираем товары, пройдено</span></li>
+            <li aria-current="step"><span>3</span><span class="sr">Часть предложения готова, текущий этап</span></li>
+            <li><span>4</span><span class="sr">Подбор завершён, впереди</span></li>
+          </ol>
+          <button class="link" aria-controls="steps" aria-expanded="false">Все этапы<svg class="icon chevron" aria-hidden="true"><use href="#chevron-down"></use></svg></button>
+        </div>
+        <p>Можно сверить товары и скачать счёт. <span>Ваше участие пока не требуется.</span></p>
+        <button class="link" id="show-pending">Показать, что ещё подбирают<svg class="icon" aria-hidden="true"><use href="#arrow-down"></use></svg></button>
+      </section>
+      <section id="steps" tabindex="-1" aria-labelledby="steps-title" hidden>
+        <h2 id="steps-title">Обработка заявки</h2>
+        <ol>
+          <li><span>Пройдено</span>Заявка получена</li>
+          <li><span>Пройдено</span>Подбираем товары</li>
+          <li aria-current="step"><span>Сейчас</span>Часть предложения готова</li>
+          <li><span>Впереди</span>Подбор завершён</li>
+        </ol>
+      </section>
+      <section class="bill" id="invoice" aria-labelledby="bill-title" tabindex="-1">
+        <h2 id="bill-title">Счёт № DEMO-853933</h2>
+        <p class="composition">В счёт вошли 9 позиций. Тройник DN160/110 45° пока подбираем. Если добавим его, изменится только сумма предложения.</p>
+        <p class="note" id="bill-note"><svg class="icon" aria-hidden="true"><use href="#info-circle"></use></svg>Учебный счёт. Оплачивать не нужно.</p>
+      </section>
+    </div>
+      <section class="panel items" aria-labelledby="items-title">
+      <div class="toolbar">
+        <h2 id="items-title" tabindex="-1">Позиции заявки</h2>
+        <div class="filters" role="group" aria-label="Показать позиции">
+          <button id="all" aria-pressed="true" aria-controls="items">Все <span>10</span></button>
+          <button id="pending" aria-pressed="false" aria-controls="items">Ожидают подбора <span>1</span></button>
+        </div>
+      </div>
+      <p class="sr" role="status" id="results"></p>
+      <div id="search-summary" hidden><span id="matches"></span><button class="link" id="clear-search">Сбросить поиск<svg class="icon" aria-hidden="true"><use href="#x"></use></svg></button></div>
+      <table id="items" aria-labelledby="items-title">
+        <thead>
+          <tr>
+            <th scope="col">№</th>
+            <th scope="col">Вы запросили</th>
+            <th scope="col">Предлагаем</th>
+            <th scope="col">Количество</th>
+            <th scope="col">Цена за единицу</th>
+            <th scope="col">Сумма</th>
+            <th scope="col">Отгрузка<br>после оплаты</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="id"><span class="narrow">Позиция № </span>1</span><img src="../design/assets/fittings/type-1.svg" width="44" height="44" alt=""></th>
+            <td class="request"><span class="field">Вы запросили</span>Труба НПВХ для наружной канализации SN4 Ду110, <strong>3 м</strong></td>
+            <td class="offer"><svg class="icon match" aria-hidden="true"><use href="#arrow-right"></use></svg><span class="field">Предлагаем</span>Труба ПВХ Sinikon DN110×3,2 SN4, <strong>3000 мм</strong><span class="sku">Арт. DEMO-001</span></td>
+            <td class="quantity">8 шт.</td>
+            <td class="price"><span class="narrow" aria-hidden="true">× </span>2 038 ₽</td>
+            <td class="subtotal"><span class="narrow" aria-hidden="true">= </span>16 304 ₽</td>
+            <td class="eta"><svg class="icon narrow" aria-hidden="true"><use href="#truck"></use></svg><span><span class="narrow">Отгрузка через </span>2–3 рабочих дня<span class="narrow"> после оплаты</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="id"><span class="narrow">Позиция № </span>2</span><img src="../design/assets/fittings/type-2.svg" width="44" height="44" alt=""></th>
+            <td class="request"><span class="field">Вы запросили</span>Труба НПВХ SN4 Ду110, <strong>2 м</strong></td>
+            <td class="offer"><svg class="icon match" aria-hidden="true"><use href="#arrow-right"></use></svg><span class="field">Предлагаем</span>Труба ПВХ для наружной канализации DN110 SN4, <strong>2000 мм</strong><span class="sku">Арт. DEMO-002</span></td>
+            <td class="quantity">32 шт.</td>
+            <td class="price"><span class="narrow" aria-hidden="true">× </span>905 ₽</td>
+            <td class="subtotal"><span class="narrow" aria-hidden="true">= </span>28 960 ₽</td>
+            <td class="eta"><svg class="icon narrow" aria-hidden="true"><use href="#truck"></use></svg><span><span class="narrow">Отгрузка через </span>2–3 рабочих дня<span class="narrow"> после оплаты</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="id"><span class="narrow">Позиция № </span>3</span><img src="../design/assets/fittings/type-3.svg" width="44" height="44" alt=""></th>
+            <td class="request"><span class="field">Вы запросили</span>Отвод DN110 <strong>45°</strong></td>
+            <td class="offer"><svg class="icon match" aria-hidden="true"><use href="#arrow-right"></use></svg><span class="field">Предлагаем</span>Отвод ПВХ для наружной канализации DN110, <strong>45°</strong><span class="sku">Арт. DEMO-003</span></td>
+            <td class="quantity">12 шт.</td>
+            <td class="price"><span class="narrow" aria-hidden="true">× </span>410 ₽</td>
+            <td class="subtotal"><span class="narrow" aria-hidden="true">= </span>4 920 ₽</td>
+            <td class="eta"><svg class="icon narrow" aria-hidden="true"><use href="#truck"></use></svg><span><span class="narrow">Отгрузка через </span>2–3 рабочих дня<span class="narrow"> после оплаты</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="id"><span class="narrow">Позиция № </span>4</span><img src="../design/assets/fittings/type-4.svg" width="44" height="44" alt=""></th>
+            <td class="request"><span class="field">Вы запросили</span>Отвод DN110 <strong>87°</strong></td>
+            <td class="offer"><svg class="icon match" aria-hidden="true"><use href="#arrow-right"></use></svg><span class="field">Предлагаем</span>Отвод ПВХ для наружной канализации DN110, <strong>87°</strong><span class="sku">Арт. DEMO-004</span></td>
+            <td class="quantity">10 шт.</td>
+            <td class="price"><span class="narrow" aria-hidden="true">× </span>455 ₽</td>
+            <td class="subtotal"><span class="narrow" aria-hidden="true">= </span>4 550 ₽</td>
+            <td class="eta"><svg class="icon narrow" aria-hidden="true"><use href="#truck"></use></svg><span><span class="narrow">Отгрузка через </span>2–3 рабочих дня<span class="narrow"> после оплаты</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="id"><span class="narrow">Позиция № </span>5</span><img src="../design/assets/fittings/type-5.svg" width="44" height="44" alt=""></th>
+            <td class="request"><span class="field">Вы запросили</span>Тройник DN110 <strong>45°</strong></td>
+            <td class="offer"><svg class="icon match" aria-hidden="true"><use href="#arrow-right"></use></svg><span class="field">Предлагаем</span>Тройник ПВХ для наружной канализации DN110, <strong>45°</strong><span class="sku">Арт. DEMO-005</span></td>
+            <td class="quantity">6 шт.</td>
+            <td class="price"><span class="narrow" aria-hidden="true">× </span>980 ₽</td>
+            <td class="subtotal"><span class="narrow" aria-hidden="true">= </span>5 880 ₽</td>
+            <td class="eta"><svg class="icon narrow" aria-hidden="true"><use href="#truck"></use></svg><span><span class="narrow">Отгрузка через </span>2–3 рабочих дня<span class="narrow"> после оплаты</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="id"><span class="narrow">Позиция № </span>6</span><img src="../design/assets/fittings/type-6.svg" width="44" height="44" alt=""></th>
+            <td class="request"><span class="field">Вы запросили</span>Муфта DN110</td>
+            <td class="offer"><svg class="icon match" aria-hidden="true"><use href="#arrow-right"></use></svg><span class="field">Предлагаем</span>Муфта ПВХ соединительная для наружной канализации DN110<span class="sku">Арт. DEMO-006</span></td>
+            <td class="quantity">14 шт.</td>
+            <td class="price"><span class="narrow" aria-hidden="true">× </span>265 ₽</td>
+            <td class="subtotal"><span class="narrow" aria-hidden="true">= </span>3 710 ₽</td>
+            <td class="eta"><svg class="icon narrow" aria-hidden="true"><use href="#truck"></use></svg><span><span class="narrow">Отгрузка через </span>2–3 рабочих дня<span class="narrow"> после оплаты</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="id"><span class="narrow">Позиция № </span>7</span><img src="../design/assets/fittings/type-7.svg" width="44" height="44" alt=""></th>
+            <td class="request"><span class="field">Вы запросили</span>Заглушка DN110</td>
+            <td class="offer"><svg class="icon match" aria-hidden="true"><use href="#arrow-right"></use></svg><span class="field">Предлагаем</span>Заглушка ПВХ для наружной канализации DN110<span class="sku">Арт. DEMO-007</span></td>
+            <td class="quantity">8 шт.</td>
+            <td class="price"><span class="narrow" aria-hidden="true">× </span>190 ₽</td>
+            <td class="subtotal"><span class="narrow" aria-hidden="true">= </span>1 520 ₽</td>
+            <td class="eta"><svg class="icon narrow" aria-hidden="true"><use href="#truck"></use></svg><span><span class="narrow">Отгрузка через </span>2–3 рабочих дня<span class="narrow"> после оплаты</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="id"><span class="narrow">Позиция № </span>8</span><img src="../design/assets/fittings/type-8.svg" width="44" height="44" alt=""></th>
+            <td class="request"><span class="field">Вы запросили</span>Труба DN160, <strong>3 м</strong></td>
+            <td class="offer"><svg class="icon match" aria-hidden="true"><use href="#arrow-right"></use></svg><span class="field">Предлагаем</span>Труба ПВХ для наружной канализации DN160 SN4, <strong>3000 мм</strong><span class="sku">Арт. DEMO-008</span></td>
+            <td class="quantity">10 шт.</td>
+            <td class="price"><span class="narrow" aria-hidden="true">× </span>4 870 ₽</td>
+            <td class="subtotal"><span class="narrow" aria-hidden="true">= </span>48 700 ₽</td>
+            <td class="eta"><svg class="icon narrow" aria-hidden="true"><use href="#truck"></use></svg><span><span class="narrow">Отгрузка через </span>5–7 рабочих дней<span class="narrow"> после оплаты</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="id"><span class="narrow">Позиция № </span>9</span><img src="../design/assets/fittings/type-9.svg" width="44" height="44" alt=""></th>
+            <td class="request"><span class="field">Вы запросили</span>Клапан обратный DN110</td>
+            <td class="offer"><svg class="icon match" aria-hidden="true"><use href="#arrow-right"></use></svg><span class="field">Предлагаем</span>Клапан обратный канализационный DN110<span class="sku">Арт. DEMO-009</span></td>
+            <td class="quantity">2 шт.</td>
+            <td class="price"><span class="narrow" aria-hidden="true">× </span>8 621 ₽</td>
+            <td class="subtotal"><span class="narrow" aria-hidden="true">= </span>17 242 ₽</td>
+            <td class="eta"><svg class="icon narrow" aria-hidden="true"><use href="#truck"></use></svg><span><span class="narrow">Отгрузка через </span>5–7 рабочих дней<span class="narrow"> после оплаты</span></span></td>
+          </tr>
+          <tr class="pending">
+            <th scope="row"><span class="id"><span class="narrow">Позиция № </span>10</span><img src="../design/assets/fittings/type-10.svg" width="44" height="44" alt=""></th>
+            <td class="request"><span class="field">Вы запросили</span>Тройник DN160/110 <strong>45°</strong></td>
+            <td class="offer"><span class="waiting"><svg class="icon" aria-hidden="true"><use href="#clock"></use></svg>Ожидает подбора</span></td>
+            <td class="quantity"><span class="narrow">Количество</span>4 шт.</td>
+            <td class="missing">–</td><td class="missing">–</td><td class="missing">–</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  </div>
+</body>
+</html>

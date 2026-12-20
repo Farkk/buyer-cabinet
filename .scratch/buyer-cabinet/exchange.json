@@ -1,0 +1,273 @@
+{
+  "mode": "html",
+  "kind": "site",
+  "version": "Кабинет покупателя · Knowde R01 · состояния HTML",
+  "goal": "Продолжить в knowde/index.html от согласованного первого экрана. Собрать received, matching, current, загрузку, сбой и повтор с переключением и историей браузера.",
+  "ready": [
+    "analyst",
+    "reference-scout",
+    "reference-researcher"
+  ],
+  "decisions": [
+    "Работаем по SPEC.md в корне репозитория. Бэкенд добровольный.",
+    "Показываем учебный счёт по девяти строкам. Для десятой цены пока нет.",
+    "Утверждён HTML R01 Knowde для компьютера и телефона с меню, поиском, сверкой R02 и карточками R03. Архив — knowde-approved/index.html."
+  ],
+  "checks": [
+    "Различить подбор и оплату",
+    "Сопоставить длинные названия на 360 и 1280 пикселях",
+    "Не раскрывать служебные поля",
+    "Сравнить компоновку с R01, проверить работу меню разделов, фильтра и PDF без сети.",
+    "Сверить 0, 4 и 9 предложений, скрытие устаревших данных, выбор сценария и возврат назад, повтор без смены заявки"
+  ],
+  "inputs": [
+    {
+      "path": "project.md",
+      "roles": [
+        "analyst",
+        "reference-scout",
+        "reference-researcher",
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "decisions.md",
+      "roles": [
+        "analyst",
+        "reference-scout",
+        "reference-researcher",
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "reference-brief.md",
+      "roles": [
+        "reference-scout",
+        "reference-researcher",
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "references.md",
+      "roles": [
+        "reference-researcher",
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "references.html",
+      "roles": [
+        "reference-researcher",
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "structure-v2.md",
+      "roles": [
+        "reference-researcher",
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "competitors.md",
+      "roles": [
+        "reference-scout",
+        "reference-researcher"
+      ]
+    },
+    {
+      "path": "copy.md",
+      "roles": [
+        "reference-scout",
+        "reference-researcher",
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/Onest.ttf",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/OFL.txt",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/invoice-demo.pdf",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/fittings/type-1.svg",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/fittings/type-2.svg",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/fittings/type-3.svg",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/fittings/type-4.svg",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/fittings/type-5.svg",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/fittings/type-6.svg",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/fittings/type-7.svg",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/fittings/type-8.svg",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/fittings/type-9.svg",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/assets/fittings/type-10.svg",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "reference-map.md",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "screen-plan.md",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design-system.md",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "design/index.html",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "checks-v1.md",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "compare-v1.png",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "knowde/index.html",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "knowde/styles.css",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "knowde/order.js",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "knowde/screen-1280.png",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "knowde/screen-360.png",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "knowde-approved/index.html",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "knowde-approved/screen-1280.png",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "knowde-approved/screen-360.png",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "knowde-approved/checks.md",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "knowde/model.js",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "knowde/checks.md",
+      "roles": [
+        "visual-designer"
+      ]
+    },
+    {
+      "path": "knowde-states.png",
+      "roles": [
+        "visual-designer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+@font-face {
+  font-family: Onest;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/Onest.ttf") format("truetype");
+}
+
+:root {
+  --bg: #f4f4f4;
+  --surface: #fff;
+  --head: #fbfbfb;
+  --ink: #132529;
+  --text: #33464b;
+  --muted: #55656a;
+  --border: #dce1e1;
+  --line: #e6e9e9;
+  --accent: #00766e;
+  --link: #006c65;
+  --tint: #ebf8f7;
+  --edge: max(2rem, calc(50% - 40rem));
+  --pad: 1.5rem;
+  --gap: 1.5rem;
+  --press: cubic-bezier(.23, 1, .32, 1);
+  font: 100%/1.5 Onest, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+*, *::before, *::after { box-sizing: border-box }
+body, h1, h2, p, dl, dd, ol { margin: 0 }
+body { overflow-wrap: anywhere }
+ol { list-style: none; padding: 0 }
+[hidden] { display: none !important }
+.sr, .sprite { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.icon { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+h1, h2 { font-weight: 630; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: 1.75rem; line-height: 1.28 }
+h2 { font-size: 1.25rem; line-height: 1.3 }
+strong { font-weight: 640 }
+button, .download {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  gap: .375rem;
+  justify-content: center;
+  align-items: center;
+  border-radius: .375rem;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px }
+.link { font-size: .9375rem; font-weight: 550; line-height: 1.35; color: var(--link); text-underline-offset: .2em }
+.link .icon { width: 1.125rem; height: 1.125rem; stroke-width: 2 }
+[aria-expanded=true] .chevron { transform: rotate(180deg) }
+.note { display: flex; align-items: flex-start; gap: .375rem; color: var(--muted); font-size: .875rem; line-height: 1.42 }
+.note .icon { width: 1.125rem; height: 1.125rem; margin-top: .0625rem }
+main { margin: 0 var(--edge) 2rem }
+.panel { background: white; border: 1px solid var(--border); border-radius: .5rem }
+
+/* Шапка и плательщик */
+.identity {
+  display: grid;
+  grid-template-areas: ". brand buyer ." ". data data ." "title title title title";
+  grid-template-columns: var(--edge) 1fr auto var(--edge);
+  background: var(--surface);
+}
+.brand, .buyer, .organization {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+}
+.brand {
+  grid-area: brand;
+  min-height: 4rem;
+  font-size: 1.125rem;
+  font-weight: 620;
+  letter-spacing: -.03em;
+}
+.buyer { grid-area: buyer; gap: 1.25rem }
+.organization { font-size: .9375rem; font-weight: 500; gap: .5rem }
+.organization .icon { color: var(--muted); width: 1.375rem; height: 1.375rem }
+.organization::after { content: ""; height: 1.25rem; width: 1px; background: var(--border); margin-left: .75rem }
+h1 {
+  grid-area: title;
+  padding: 1.5rem var(--edge) 1.25rem;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+#requisites { grid-area: data; border-top: 1px solid var(--line); padding-block: 1.25rem }
+#requisites h2, #steps h2 { font-size: 1.125rem }
+dl { display: grid; grid-template-columns: 1fr 1fr 1.5fr 1.5fr; gap: 1rem; margin-block: 1.25rem }
+dt { font-size: .875rem; color: var(--muted); margin-bottom: .25rem }
+dd { font-weight: 500 }
+
+/* Этапы и счёт */
+.summary {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  grid-template-areas: "progress bill" "steps steps";
+}
+.progress, .bill { padding: var(--pad) }
+.progress { grid-area: progress }
+.timeline { display: flex; align-items: center; gap: 1.5rem; margin: .625rem 0 }
+.track { display: grid; flex: 1; grid-template-columns: repeat(3, 1fr) 1.5rem; container-type: inline-size }
+.track li {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  font-size: .8125rem;
+  line-height: 1;
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1.5px #a5b1b2;
+  color: var(--muted);
+}
+.track .done { background: var(--accent); color: white; box-shadow: none }
+.done .icon { width: 1rem; height: 1rem; stroke-width: 2.7 }
+.track [aria-current] { color: white; background: var(--accent); box-shadow: 0 0 0 4px #d2f2ef }
+.track li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  width: calc(100cqw / 3 - 2rem);
+  background: #d6dddd;
+  height: 2px;
+}
+.track .done:not(:last-child)::after { background: var(--accent) }
+.stage-copy { color: var(--text); font-size: 1rem; line-height: 1.45 }
+.stage-copy p span { display: block }
+.count { font-weight: 550; color: var(--ink); margin-bottom: .375rem }
+.count strong { color: var(--link) }
+#show-pending { margin-top: .25rem; margin-bottom: -.625rem }
+#steps { grid-area: steps; padding: var(--pad); border-top: 1px solid var(--border); background: var(--head); border-radius: 0 0 .5rem .5rem }
+#steps ol { margin-top: 1rem; counter-reset: stage; display: grid; gap: 1rem; grid-template-columns: repeat(4,1fr) }
+#steps li { position: relative; padding-left: 2.125rem; font-size: .9375rem; counter-increment: stage }
+#steps li::before { content: counter(stage); position: absolute; left: 0; top: .125rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid #a5b1b2; color: var(--muted); font-size: .8125rem }
+#steps li span { display: block; color: var(--muted); font-size: .8125rem; margin-bottom: .25rem }
+#steps li[aria-current], #steps li[aria-current] span { color: var(--link); font-weight: 650 }
+#steps li[aria-current]::before { color: white; border-color: var(--accent); background: var(--accent) }
+.bill {
+  grid-area: bill;
+  border-left: 1px solid var(--border);
+  display: grid;
+  gap: .875rem;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "title title" "amount action" "copy copy" "note note";
+  align-items: center;
+}
+.invoice, #bill-title { display: flex; gap: .5rem; align-items: center }
+.invoice { grid-area: title; align-self: start; flex-wrap: wrap; gap: .375rem .875rem }
+#bill-title .icon { width: 1.5rem; height: 1.5rem; color: var(--muted) }
+.unpaid { background: #f0f2f3; color: #435358; border-radius: 3rem; padding: .1875rem .625rem; line-height: 1.45; font-size: .8125rem; font-weight: 520 }
+.amount { grid-area: amount; font-size: 1.875rem; font-weight: 700; line-height: 1.2; letter-spacing: -.035em }
+.composition { grid-area: copy; color: var(--text); font-size: .9375rem; line-height: 1.46; text-wrap: balance; max-width: 64ch }
+.download { grid-area: action; background: var(--accent); color: white; font-weight: 580; min-height: 3rem; padding: .75rem 1.25rem; gap: .625rem }
+.download .icon { width: 1.375rem; height: 1.375rem }
+#bill-note { grid-area: note }
+
+/* Сравнение */
+.items { margin-top: var(--gap) }
+.toolbar { padding: 1rem var(--pad); display: flex; align-items: center; justify-content: space-between; gap: .5rem }
+#items-title { scroll-margin-block: var(--gap); width: fit-content }
+.filters { display: flex; gap: .25rem; flex-wrap: wrap }
+.filters button { color: var(--muted); font-weight: 500; padding-inline: 1rem; font-size: .9375rem; gap: .5rem; border-radius: .375rem .375rem 0 0 }
+.filters span { border-radius: .25rem; background: #eff1f1; font-weight: 600; min-width: 1.375rem; padding: 0 .3125rem; font-size: .8125rem; line-height: 1.375rem }
+.filters [aria-pressed=true] { color: var(--link); background: var(--tint); box-shadow: inset 0 -2px var(--accent); font-weight: 600 }
+.filters [aria-pressed=true] span { background: #cceee9 }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .9375rem; line-height: 1.46 }
+th, td { font-weight: 400; padding: 1rem .625rem; text-align: left; vertical-align: top; border-top: 1px solid var(--line) }
+tr > :first-child { width: 6.25rem; padding-left: var(--pad); color: var(--muted) }
+tr > :nth-child(2) { width: 22% }
+tr > :nth-child(3) { padding-left: 2.25rem }
+tr > :nth-child(n+4) { text-align: right; width: 6.25rem; font-variant-numeric: tabular-nums }
+tr > :nth-child(5) { width: 10.75% }
+tr > :nth-child(6) { width: 9% }
+tr > :last-child { width: 15.5%; padding-right: var(--pad) }
+thead th { background: var(--head); color: var(--muted); font-weight: 500; font-size: .8125rem; line-height: 1.3; vertical-align: middle; padding-block: .625rem; border-color: var(--border) }
+tbody th { position: relative }
+.id { display: inline-block; font-size: .875rem; font-weight: 500 }
+tbody img { position: absolute; width: 2.75rem; height: 2.75rem; right: .125rem; top: .75rem }
+.offer { position: relative; font-weight: 470 }
+.match { position: absolute; top: 1.0625rem; left: 0; color: #789092 }
+.sku { color: var(--muted); margin-top: .25rem; display: block; font-size: .8125rem; line-height: 1.4 }
+.subtotal { font-weight: 640 }
+.eta { color: var(--text); font-size: .875rem; line-height: 1.55 }
+.waiting { display: inline-flex; gap: .375rem; align-items: center }
+.waiting .icon { color: var(--muted) }
+.missing { color: var(--muted) }
+.field, .narrow { display: none }
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { text-decoration: underline }
+  .download:hover { background: var(--link) }
+  .filters [aria-pressed=false]:hover { color: var(--ink); background: var(--head) }
+  tbody tr:hover { background: #f6fcfb }
+}
+.download:active { background: #005e58 }
+@media (prefers-reduced-motion: no-preference) {
+  .download:not(:focus-visible) { transition: transform 140ms var(--press), background-color 120ms ease }
+  .download:active:not(:focus-visible) { transition-duration: 100ms; transform: scale(.98) }
+}
+@media (max-width: 67.49rem) {
+  :root { --pad: 1.25rem; --edge: 1.5rem }
+  .summary { grid-template-columns: 1fr; grid-template-areas: "progress" "steps" "bill" }
+  .progress { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .5rem 1.5rem }
+  .timeline { margin: 0 }
+  .stage-copy { grid-column: 1 / -1 }
+  .stage-copy p span { display: inline }
+  .bill { border-left: none; border-top: 1px solid var(--border) }
+  #steps ol, dl { grid-template-columns: 1fr 1fr }
+  thead { clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden }
+  table, tbody { display: block }
+  tbody tr {
+    display: grid;
+    padding: var(--pad);
+    grid-template-columns: 3rem auto auto auto minmax(0,1fr) calc((100% - 3.5rem) * .55);
+    grid-template-areas: "id request request request request offer" "id quantity price total eta eta";
+    column-gap: .5rem;
+    row-gap: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  tbody tr > :nth-child(n) { width: auto; padding: 0; text-align: left; border: 0 }
+  tbody th { grid-area: id }
+  tbody img { top: 1.75rem; right: auto; left: 0 }
+  .request { grid-area: request }
+  tbody tr > .offer { grid-area: offer; padding-left: 2rem }
+  .match { top: 1.5rem }
+  .field { font-size: .875rem; line-height: 1.4; display: block; color: var(--muted); margin-bottom: .25rem; font-weight: 450 }
+  .quantity { grid-area: quantity }
+  .price { grid-area: price }
+  .subtotal { grid-area: total }
+  .eta { display: flex; align-items: flex-start; gap: .5rem; grid-area: eta; justify-self: end; color: var(--muted) }
+  .narrow { display: inline }
+  .eta .icon { width: 1.25rem; height: 1.25rem }
+  .id .narrow, .missing { display: none }
+  .pending .quantity { grid-column: 2 / -1 }
+  .pending .quantity span { margin-right: .75rem; color: var(--muted); font-size: .875rem }
+}
+@media (max-width: 44.99rem) {
+  :root { --edge: 1rem; --pad: 1rem; --gap: 1.25rem }
+  .identity {
+    grid-template-areas: "brand" "title" "buyer" "data";
+    grid-template-columns: 1fr;
+    background: var(--bg);
+    padding-inline: var(--edge);
+    padding-bottom: .625rem;
+  }
+  .brand { background: white; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); min-height: 3.25rem; border-bottom: 1px solid var(--border); font-size: 1rem; gap: .5rem }
+  .brand svg { width: 1.75rem; height: 1.75rem }
+  h1 { font-size: 1.5rem; line-height: 1.25; padding: 1rem 0 0; margin: 0; border-top: 0 }
+  h2 { font-size: 1.125rem; line-height: 1.33 }
+  .buyer { gap: .25rem; justify-content: space-between; flex-wrap: wrap }
+  .organization { font-size: .875rem; font-weight: 450 }
+  .organization .icon, .organization::after { display: none }
+  .link { font-size: .875rem; gap: .25rem }
+  #requisites { border-color: var(--border); padding-block: 1rem }
+  #steps ol, dl { grid-template-columns: 1fr; gap: .75rem }
+  #steps li { padding-left: 2.25rem }
+  #steps li span { margin-bottom: 0 }
+  dl { margin-block: 1rem }
+  dt { margin-bottom: 0 }
+  .progress { display: block }
+  .timeline { gap: 1.25rem; margin-block: .375rem }
+  .stage-copy { font-size: .9375rem; line-height: 1.4 }
+  .count { margin-bottom: .25rem }
+  .bill {
+    grid-template-columns: 1fr;
+    grid-template-areas: "title" "amount" "copy" "action" "note";
+    gap: .625rem;
+  }
+  .invoice { gap: .375rem; justify-content: space-between }
+  #bill-title { font-size: 1rem; gap: .25rem }
+  #bill-title .icon { display: none }
+  .amount { font-size: 1.625rem }
+  .unpaid { padding: .1875rem .5rem; font-size: .75rem }
+  .composition { line-height: 1.4 }
+  #bill-note { font-size: .8125rem; justify-content: center; gap: .25rem }
+  .toolbar { padding: var(--pad) var(--pad) 0; flex-direction: column; align-items: flex-start; gap: .875rem }
+  .filters { gap: .25rem }
+  .filters button { font-size: .875rem; gap: .375rem; padding-inline: .5rem }
+  .filters span { font-size: .8125rem; min-width: 1.25rem; padding: 0 .25rem }
+  table { font-size: 1rem; line-height: 1.375 }
+  tbody tr {
+    grid-template-columns: auto auto 1fr;
+    grid-template-areas: "id id id" "request request request" "offer offer offer" "quantity price total" "eta eta eta";
+    gap: .75rem .375rem;
+  }
+  tbody th { display: flex; gap: .625rem; align-items: center }
+  .id { font-size: 1rem; font-weight: 620; color: var(--ink) }
+  .id .narrow { display: inline }
+  tbody img { order: -1; position: static; width: 2.375rem; height: 2.375rem }
+  .match { top: 0; width: 1.25rem; height: 1.25rem; transform: rotate(90deg) }
+  tbody tr > .offer { padding: 0 }
+  .offer .field { padding-left: 1.625rem }
+  .sku { font-size: .875rem }
+  tbody tr > .subtotal { text-align: right }
+  .subtotal span { font-weight: 400; color: var(--muted) }
+  .eta { justify-self: start; font-size: .875rem; line-height: 1.4 }
+  .pending .quantity { grid-column: 1 / -1 }
+}
+@media (max-width: 21.99rem) {
+  :root { --edge: .75rem; --pad: .75rem }
+  .organization, .buyer .link { font-size: .8125rem }
+  .filters button { padding-inline: .375rem; gap: .25rem }
+  .invoice { justify-content: start; gap: .5rem }
+  .amount { font-size: 1.5rem }
+}
+@media (max-width: 17.99rem) {
+  .timeline { display: grid; gap: .25rem; grid-template-columns: 1fr }
+  .timeline .link { justify-self: start }
+  .filters button { justify-content: space-between; text-align: left; width: 100% }
+  tbody tr { grid-template-columns: auto 1fr; grid-template-areas: "id id" "request request" "offer offer" "quantity price" "total total" "eta eta" }
+  .download { padding-inline: .5rem }
+  .brand { gap: .25rem; min-height: 3.75rem }
+  .brand svg { flex: none }
+  .id { font-size: .875rem }
+  tbody img { width: 1.875rem; height: 1.875rem }
+  tbody th { gap: .25rem }
+}
