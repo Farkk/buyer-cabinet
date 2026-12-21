@@ -57,7 +57,11 @@ export function OrderPage({ orderNumber, loadOrder }: OrderPageProps) {
       )}
       {state.status === 'ready' && (
         <>
-          <OrderOverview number={state.order.number} payer={state.order.payer} />
+          <OrderOverview
+            number={state.order.number}
+            payer={state.order.payer}
+            processing={state.order.processing}
+          />
           <InvoicePanel
             processedCount={state.order.processedCount}
             totalCount={state.order.totalCount}
