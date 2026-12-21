@@ -16,8 +16,8 @@ export function InvoicePanel({
   pendingNames,
 }: InvoicePanelProps) {
   const headingId = useId()
-  const trainingNoteId = useId()
   const { invoice, paymentStatus } = billing
+  const unpaidLabel = pendingNames.length > 0 ? 'Оплата после завершения подбора' : 'Не оплачен'
   const progress = `${processedCount} из ${totalCount}`
 
   return (
@@ -56,18 +56,14 @@ export function InvoicePanel({
             <p className={styles.invoiceDetails}>
               <strong>Счёт № {invoice.number}</strong>
               <span className={styles.paymentStatus}>
-                {paymentStatus === 'paid' ? 'Оплачен' : 'Не оплачен'}
+                {paymentStatus === 'paid' ? 'Оплачен' : unpaidLabel}
               </span>
             </p>
-            {invoice.isTraining && (
-              <p className={styles.trainingNote} id={trainingNoteId}>Учебный счёт. Оплачивать не нужно.</p>
-            )}
           </div>
           <a
             className={styles.download}
             href={invoice.url}
             download={invoice.filename}
-            aria-describedby={invoice.isTraining ? trainingNoteId : undefined}
           >
             Скачать счёт (PDF)
           </a>

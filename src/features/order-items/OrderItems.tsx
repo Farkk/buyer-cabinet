@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { formatRubles } from '../../domain/formatRubles'
 import type { OrderView } from '../../domain/order'
 import styles from './OrderItems.module.css'
+import { previewPhotoPosition } from './previewPhotos'
 
 type OrderItemsProps = {
   items: OrderView['items']
@@ -28,7 +29,12 @@ export function OrderItems({ items }: OrderItemsProps) {
   return (
     <section className={styles.items} aria-labelledby={headingId}>
       <div className={styles.toolbar}>
-        <h2 className={styles.heading} id={headingId}>Позиции заявки</h2>
+        <div>
+          <h2 className={styles.heading} id={headingId}>Позиции заявки</h2>
+          {items.some(item => previewPhotoPosition(item.clientName)) && (
+            <p className={styles.photoNote}>Изображения для ориентира</p>
+          )}
+        </div>
         <div className={styles.filters} role="group" aria-label="Фильтр позиций">
           <button
             type="button"
@@ -76,6 +82,7 @@ export function OrderItems({ items }: OrderItemsProps) {
 
 function OrderItemRow({ item }: { item: OrderItem }) {
   const matched = item.status === 'matched'
+  const backgroundPosition = previewPhotoPosition(item.clientName)
 
   return (
     <tr role="row">
@@ -86,7 +93,12 @@ function OrderItemRow({ item }: { item: OrderItem }) {
 
       <td role="cell" className={styles.request}>
         <FieldLabel>{labels.request}</FieldLabel>
-        <span>{item.clientName}</span>
+        <div className={styles.requestContent}>
+          {backgroundPosition && (
+            <span className={styles.photo} style={{ backgroundPosition }} aria-hidden="true" />
+          )}
+          <span>{item.clientName}</span>
+        </div>
       </td>
 
       <td role="cell" className={styles.offer}>
