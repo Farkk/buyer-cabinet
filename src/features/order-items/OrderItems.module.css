@@ -1,0 +1,181 @@
+.items {
+  margin-top: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--surface);
+}
+
+.heading {
+  padding: 1rem var(--panel-padding);
+  font-size: 1.125rem;
+  font-weight: 630;
+  letter-spacing: -.015em;
+  line-height: 1.35;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: .9375rem;
+  line-height: 1.4;
+}
+
+.table th,
+.table td {
+  padding: .875rem .625rem;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table tr > :first-child {
+  padding-inline-start: var(--panel-padding);
+}
+
+.table tr > :last-child {
+  padding-inline-end: var(--panel-padding);
+}
+
+.table thead th {
+  padding-block: .625rem;
+  background: #f8faf9;
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 560;
+  vertical-align: middle;
+}
+
+.numberColumn { width: 6%; }
+.requestColumn { width: 22%; }
+.offerColumn { width: 23%; }
+.quantityColumn { width: 11%; }
+.priceColumn { width: 12%; }
+.totalColumn { width: 10%; }
+
+.table .quantityColumn,
+.table .priceColumn,
+.table .totalColumn,
+.table td.numeric {
+  text-align: right;
+}
+
+.table .number {
+  color: var(--muted);
+  font-weight: 550;
+}
+
+.request,
+.shipping {
+  color: var(--text);
+}
+
+.supplier {
+  font-weight: 530;
+}
+
+.sku,
+.pending {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.sku {
+  display: block;
+  margin-top: .25rem;
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.fieldLabel,
+.cardOnly {
+  display: none;
+}
+
+@media (width < 60rem) {
+  .items {
+    border: 0;
+    background: transparent;
+  }
+
+  .heading {
+    padding: .25rem 0 .75rem;
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem 1rem;
+    margin-bottom: .75rem;
+    padding: var(--panel-padding);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    background: var(--surface);
+  }
+
+  .table tbody tr > * {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .table tbody tr > :first-child,
+  .table tbody tr > :last-child {
+    padding-inline: 0;
+  }
+
+  .table .number,
+  .table .request,
+  .table .offer {
+    grid-column: 1 / -1;
+  }
+
+  .table .number {
+    padding-bottom: .625rem;
+    border-bottom: 1px solid var(--border);
+    font-size: .875rem;
+  }
+
+  .table .offer {
+    padding: .625rem .75rem;
+    border-inline-start: 2px solid var(--accent);
+    background: #f2f8f7;
+  }
+
+  .table td.numeric {
+    text-align: left;
+  }
+
+  .fieldLabel {
+    display: block;
+    margin-bottom: .125rem;
+    color: var(--muted);
+    font-size: .8125rem;
+    font-weight: 550;
+  }
+
+  .cardOnly {
+    display: inline;
+  }
+
+  .missing {
+    display: none;
+  }
+}

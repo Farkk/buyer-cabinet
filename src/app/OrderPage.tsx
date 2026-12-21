@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { LoadOrder, OrderView } from '../domain/order'
+import { OrderItems } from '../features/order-items'
 import { OrderOverview } from '../features/order-overview'
 
 type OrderPageProps = {
@@ -54,7 +55,10 @@ export function OrderPage({ orderNumber, loadOrder }: OrderPageProps) {
         </div>
       )}
       {state.status === 'ready' && (
-        <OrderOverview number={state.order.number} payer={state.order.payer} />
+        <>
+          <OrderOverview number={state.order.number} payer={state.order.payer} />
+          <OrderItems items={state.order.items} />
+        </>
       )}
     </main>
   )
