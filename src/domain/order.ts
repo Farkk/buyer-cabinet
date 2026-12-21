@@ -40,7 +40,7 @@ type OrderItem = {
     }
 )
 
-type Billing =
+export type Billing =
   | { invoice: null; paymentStatus: null }
   | { invoice: Invoice; paymentStatus: 'unpaid' | 'paid' }
 

@@ -56,9 +56,78 @@
   line-height: 1.5;
 }
 
+.billing,
+.unissued {
+  grid-column: 1 / -1;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.billing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+}
+
+.invoiceDetails {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .375rem .75rem;
+  font-size: .9375rem;
+}
+
+.paymentStatus {
+  padding: .1875rem .625rem;
+  border-radius: 2rem;
+  background: #e8edef;
+  color: var(--text);
+  font-size: .8125rem;
+  font-weight: 550;
+}
+
+.trainingNote,
+.unissued {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.trainingNote {
+  margin-top: .375rem;
+}
+
+.download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border-radius: .375rem;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: .9375rem;
+  font-weight: 580;
+  text-decoration: none;
+}
+
+.download:hover {
+  background: #005d58;
+}
+
+.download:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 @media (width < 38rem) {
   .panel {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+  }
+
+  .download {
+    width: 100%;
   }
 }

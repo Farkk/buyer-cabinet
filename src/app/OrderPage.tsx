@@ -66,7 +66,7 @@ export function OrderPage({ orderNumber, loadOrder }: OrderPageProps) {
             processedCount={state.order.processedCount}
             totalCount={state.order.totalCount}
             totalKopecks={state.order.totalKopecks}
-            hasInvoice={state.order.invoice !== null}
+            billing={state.order}
             pendingNames={state.order.items.filter(item => item.status === 'pending').map(item => item.clientName)}
           />
           <OrderItems items={state.order.items} />
