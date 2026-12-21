@@ -126,3 +126,15 @@
     width: 100%;
   }
 }
+
+@media (width <= 30rem) {
+  .billing {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .invoiceDetails {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

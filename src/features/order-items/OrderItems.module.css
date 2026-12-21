@@ -266,3 +266,42 @@
     display: none;
   }
 }
+
+@media (width <= 30rem) {
+  .toolbar {
+    display: grid;
+    gap: .75rem;
+  }
+
+  .filters {
+    display: grid;
+  }
+
+  .filters button {
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .table tbody tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo {
+    width: 2.75rem;
+  }
+
+  .table tbody tr > :is(.numeric, .shipping) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem .75rem;
+    padding-top: .5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .numeric > .fieldLabel,
+  .shipping > .fieldLabel {
+    margin-bottom: 0;
+  }
+}

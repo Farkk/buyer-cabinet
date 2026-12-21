@@ -105,3 +105,19 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+@media (width <= 30rem) {
+  :root {
+    --edge: .75rem;
+    --panel-padding: .875rem;
+  }
+
+  .masthead-inner {
+    gap: .75rem;
+    padding-block: .75rem;
+  }
+
+  .retry-button {
+    width: 100%;
+  }
+}
