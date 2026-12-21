@@ -8,17 +8,42 @@ import { InvoicePanel } from './index'
 
 afterEach(cleanup)
 
+const unissuedBilling = { invoice: null, paymentStatus: null }
+const issuedBilling = {
+  invoice: {
+    number: 'DEMO-853933',
+    filename: 'invoice-demo.pdf',
+    url: '/materials/invoice-demo.pdf',
+    isTraining: true,
+    note: 'Учебный счёт. Не для реальных платежей.',
+  },
+  paymentStatus: 'unpaid',
+} as const
+
 it.each([
-  { name: 'без цен', items: receivedItems, hasInvoice: false, progress: '0 из 10', amount: 'Пока нет цен' },
-  { name: 'четыре предложения', items: matchingItems, hasInvoice: false, progress: '4 из 10', amount: '54 734 ₽' },
-  { name: 'девять предложений', items: currentOrder.items, hasInvoice: true, progress: '9 из 10', amount: '131 786 ₽' },
-  { name: 'сумма с копейками', items: itemsWithKopecks, hasInvoice: false, progress: '1 из 1', amount: '2,02 ₽' },
-])('отображает прогресс и сумму: $name', ({ items, hasInvoice, progress, amount }) => {
+  { name: 'без цен', items: receivedItems, billing: unissuedBilling, progress: '0 из 10', amount: 'Пока нет цен' },
+  { name: 'четыре предложения', items: matchingItems, billing: unissuedBilling, progress: '4 из 10', amount: '54 734 ₽' },
+  { name: 'девять предложений', items: currentOrder.items, billing: issuedBilling, progress: '9 из 10', amount: '131 786 ₽' },
+  { name: 'сумма с копейками', items: itemsWithKopecks, billing: unissuedBilling, progress: '1 из 1', amount: '2,02 ₽' },
+])('отображает прогресс и сумму: $name', ({ items, billing, progress, amount }) => {
   const pendingNames = items.filter(item => item.status === 'pending').map(item => item.clientName)
-  render(<InvoicePanel {...summarizeOrder(items)} hasInvoice={hasInvoice} pendingNames={pendingNames} />)
+  render(<InvoicePanel {...summarizeOrder(items)} billing={billing} pendingNames={pendingNames} />)
 
   const summary = within(screen.getByRole('region', { name: 'Сумма по подобранным позициям' }))
   expect(summary.getByText(progress)).toBeTruthy()
   expect(summary.getByText(amount)).toBeTruthy()
   expect(summary.queryByText('0 ₽', { exact: true })).toBeNull()
+})
+
+it('показывает состояние без счёта без ссылки и статуса оплаты', () => {
+  render(<InvoicePanel
+    {...summarizeOrder(matchingItems)}
+    billing={unissuedBilling}
+    pendingNames={[]}
+  />)
+
+  const summary = within(screen.getByRole('region', { name: 'Сумма по подобранным позициям' }))
+  expect(summary.getByText('Счёт ещё не выставлен')).toBeTruthy()
+  expect(summary.queryByRole('link', { name: 'Скачать счёт (PDF)' })).toBeNull()
+  expect(summary.queryByText(/^(Не оплачен|Оплачен)$/)).toBeNull()
 })

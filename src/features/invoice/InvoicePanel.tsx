@@ -1,10 +1,10 @@
 import { useId } from 'react'
 import { formatRubles } from '../../domain/formatRubles'
-import type { OrderSummary } from '../../domain/order'
+import type { Billing, OrderSummary } from '../../domain/order'
 import styles from './InvoicePanel.module.css'
 
 type InvoicePanelProps = OrderSummary & {
-  hasInvoice: boolean
+  billing: Billing
   pendingNames: readonly string[]
 }
 
@@ -12,10 +12,12 @@ export function InvoicePanel({
   processedCount,
   totalCount,
   totalKopecks,
-  hasInvoice,
+  billing,
   pendingNames,
 }: InvoicePanelProps) {
   const headingId = useId()
+  const trainingNoteId = useId()
+  const { invoice, paymentStatus } = billing
   const progress = `${processedCount} из ${totalCount}`
 
   return (
@@ -36,7 +38,7 @@ export function InvoicePanel({
 
       {totalKopecks !== null && pendingNames.length > 0 && (
         <p className={styles.note}>
-          {hasInvoice ? (
+          {invoice ? (
             <>
               В счёт {processedCount === 1 ? 'вошла' : 'вошли'} {progress} позиций.{' '}
               {pendingNames.join(', ')} пока подбираем.{' '}
@@ -46,6 +48,32 @@ export function InvoicePanel({
             'Сумма может измениться по мере подбора остальных позиций.'
           )}
         </p>
+      )}
+
+      {invoice ? (
+        <div className={styles.billing}>
+          <div>
+            <p className={styles.invoiceDetails}>
+              <strong>Счёт № {invoice.number}</strong>
+              <span className={styles.paymentStatus}>
+                {paymentStatus === 'paid' ? 'Оплачен' : 'Не оплачен'}
+              </span>
+            </p>
+            {invoice.isTraining && (
+              <p className={styles.trainingNote} id={trainingNoteId}>Учебный счёт. Оплачивать не нужно.</p>
+            )}
+          </div>
+          <a
+            className={styles.download}
+            href={invoice.url}
+            download={invoice.filename}
+            aria-describedby={invoice.isTraining ? trainingNoteId : undefined}
+          >
+            Скачать счёт (PDF)
+          </a>
+        </div>
+      ) : (
+        <p className={styles.unissued}>Счёт ещё не выставлен</p>
       )}
     </section>
   )
