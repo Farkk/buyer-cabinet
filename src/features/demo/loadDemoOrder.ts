@@ -1,7 +1,7 @@
 import { summarizeOrder, type OrderView } from '../../domain/order'
+import { parseDemoOrder } from './parseDemoOrder'
 import { processingByScenario, type DemoScenario } from './scenarios'
 
-type DemoOrder = Omit<Extract<OrderView, { paymentStatus: 'unpaid' | 'paid' }>, 'processing'>
 const matchingIds = new Set([1, 2, 3, 4])
 
 export async function loadDemoOrder(
@@ -16,11 +16,7 @@ export async function loadDemoOrder(
     throw new Error(`Не удалось получить данные заявки (HTTP ${response.status})`)
   }
 
-  const order: DemoOrder = await response.json()
-
-  if (order.number !== orderNumber) {
-    throw new Error('Номер заявки в ответе не совпадает с запрошенным')
-  }
+  const { order, summary } = parseDemoOrder(await response.json(), orderNumber)
 
   const items = scenario === 'current' ? order.items : order.items.map((item): OrderView['items'][number] => {
     if (scenario === 'matching' && matchingIds.has(item.id)) return item
@@ -40,7 +36,7 @@ export async function loadDemoOrder(
     payer: order.payer,
     processing: processingByScenario[scenario],
     items,
-    ...summarizeOrder(items),
+    ...(scenario === 'current' ? summary : summarizeOrder(items)),
     currency: order.currency,
   }
 
