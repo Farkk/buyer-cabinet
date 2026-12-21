@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { LoadOrder, OrderView } from '../domain/order'
+import { InvoicePanel } from '../features/invoice'
 import { OrderItems } from '../features/order-items'
 import { OrderOverview } from '../features/order-overview'
 
@@ -57,6 +58,13 @@ export function OrderPage({ orderNumber, loadOrder }: OrderPageProps) {
       {state.status === 'ready' && (
         <>
           <OrderOverview number={state.order.number} payer={state.order.payer} />
+          <InvoicePanel
+            processedCount={state.order.processedCount}
+            totalCount={state.order.totalCount}
+            totalKopecks={state.order.totalKopecks}
+            hasInvoice={state.order.invoice !== null}
+            pendingNames={state.order.items.filter(item => item.status === 'pending').map(item => item.clientName)}
+          />
           <OrderItems items={state.order.items} />
         </>
       )}
