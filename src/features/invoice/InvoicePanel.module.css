@@ -88,14 +88,9 @@
   font-weight: 550;
 }
 
-.trainingNote,
 .unissued {
   color: var(--muted);
   font-size: .875rem;
-}
-
-.trainingNote {
-  margin-top: .375rem;
 }
 
 .download {

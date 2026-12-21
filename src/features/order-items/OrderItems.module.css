@@ -21,6 +21,28 @@
   line-height: 1.35;
 }
 
+.photoNote {
+  margin-top: .1875rem;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+.requestContent {
+  display: flex;
+  align-items: flex-start;
+  gap: .625rem;
+}
+
+.photo {
+  flex: none;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: .375rem;
+  background: #fff url('./assets/product-photos.jpg') no-repeat;
+  background-size: 300% 300%;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;

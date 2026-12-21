@@ -47,3 +47,17 @@ it('показывает состояние без счёта без ссылк�
   expect(summary.queryByRole('link', { name: 'Скачать счёт (PDF)' })).toBeNull()
   expect(summary.queryByText(/^(Не оплачен|Оплачен)$/)).toBeNull()
 })
+
+it('откладывает оплату при незавершённом подборе и оставляет PDF для сверки', () => {
+  render(
+    <InvoicePanel
+      {...summarizeOrder(currentOrder.items)}
+      billing={issuedBilling}
+      pendingNames={['Тройник DN160/110 45°']}
+    />,
+  )
+
+  expect(screen.getByText('Оплата после завершения подбора')).toBeTruthy()
+  expect(screen.queryByText('Учебный счёт. Оплачивать не нужно.')).toBeNull()
+  expect(screen.getByRole('link', { name: 'Скачать счёт (PDF)' }).getAttribute('download')).toBe('invoice-demo.pdf')
+})

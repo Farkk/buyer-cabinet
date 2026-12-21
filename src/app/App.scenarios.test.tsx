@@ -37,7 +37,8 @@ it.each(['поздний ответ', 'поздняя ошибка отмены'
     expect(currentSignal?.aborted).toBe(false)
     expect(screen.getByRole('status').textContent).toBe('Загружаем заявку…')
 
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Демо' }), 'received')
+    await user.click(screen.getByRole('combobox', { name: 'Демо' }))
+    await user.click(screen.getByRole('option', { name: 'Заявка получена' }))
 
     expect(window.location.search).toBe('?demo=received')
     expect(fetchOrder).toHaveBeenCalledTimes(2)

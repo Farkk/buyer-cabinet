@@ -1,28 +1,106 @@
 .picker {
   display: flex;
   align-items: center;
-  gap: .625rem;
+  gap: .75rem;
   max-width: 100%;
   color: var(--text);
   font-size: .875rem;
   font-weight: 550;
 }
 
-.picker select {
+.label {
+  flex: none;
+}
+
+.control {
+  position: relative;
   min-width: 0;
+  width: 15rem;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .875rem;
+  width: 100%;
   min-height: 44px;
-  padding: .5rem .75rem;
+  padding: .5rem .875rem;
   border: 1px solid var(--border);
-  border-radius: .375rem;
+  border-radius: .5rem;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 
-.picker select:focus-visible {
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+.trigger:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
+}
+
+.chevron {
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  margin-inline-end: .125rem;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.trigger[aria-expanded="true"] .chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.options {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: calc(100% + .375rem);
+  inset-inline: 0;
+  padding: .25rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--surface);
+  box-shadow: 0 .5rem 1.5rem rgb(16 33 38 / .12);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .5rem .625rem;
+  border-radius: .3125rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.option[aria-selected="true"] {
+  color: var(--accent);
+  font-weight: 630;
+}
+
+.option[aria-selected="true"]::after {
+  content: '';
+  flex: none;
+  width: .65rem;
+  height: .375rem;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+.option:hover,
+.option[data-active="true"] {
+  background: var(--tint);
 }
 
 @media (width < 32rem) {
@@ -30,7 +108,7 @@
     flex-basis: 100%;
   }
 
-  .picker select {
+  .control {
     flex: 1;
   }
 }
