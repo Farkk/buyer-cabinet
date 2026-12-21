@@ -2,7 +2,21 @@
 
 Интерактивный HTML-прототип заявки № 853933. Покупатель может сверить свои наименования с предложениями поставщика, найти товар по артикулу и скачать учебный счёт на 131 786 ₽ за 9 из 10 позиций.
 
-## Как посмотреть
+## Первый экран на React
+
+Приложение загружает учебную заявку по HTTP и показывает реквизиты плательщика. Поддерживаются Node.js 22.12+ в ветке 22, Node.js 24 и Node.js 26 или новее.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run build
+npm run preview
+```
+
+Команда `npm run dev` поднимает сервер разработки. После остановки сервера тесты выполняются один раз, а `npm run preview` показывает результат сборки.
+
+## Как посмотреть HTML-прототип
 
 1. Склонируйте репозиторий или распакуйте архив ветки `develop`.
 2. Откройте [`.scratch/buyer-cabinet/knowde/index.html`](.scratch/buyer-cabinet/knowde/index.html) в браузере. Сохраните рядом папку `design` с общими ресурсами. Установка зависимостей и сервер не требуются.
@@ -12,7 +26,7 @@
 
 ## Материалы
 
-- [Исходное задание](materials/brief.md), [заявка](materials/order.json), [товары](materials/positions.csv) и [учебный счёт](materials/invoice-demo.pdf)
+- [Исходное задание](materials/brief.md), [заявка](public/materials/order.json), [товары](materials/positions.csv) и [учебный счёт](public/materials/invoice-demo.pdf)
 - [Дизайн-система](.scratch/buyer-cabinet/design-system.md) и [снимки с результатами проверок](.scratch/buyer-cabinet/knowde/checks.md)
 - [Спецификация](SPEC.md), [словарь](GLOSSARY.md) и [12 задач с критериями готовности](TASKS.md)
 - [План реализации на React, TypeScript и Vite](PLAN.md)

@@ -26,6 +26,6 @@
 
 Открыт вопрос о стиле и порядке блоков. Визуальный пример от пользователя уточнит контраст, размер подписей и плотность списка. По содержанию и данным вопросов нет.
 
-[Исходное задание](../../materials/brief.md) · [Заявка](../../materials/order.json) · [Сверка строк](../../materials/positions.csv) · [Учебный PDF](../../materials/invoice-demo.pdf)
+[Исходное задание](../../materials/brief.md) · [Заявка](../../public/materials/order.json) · [Сверка строк](../../materials/positions.csv) · [Учебный PDF](../../public/materials/invoice-demo.pdf)
 
 [Словарь](../../GLOSSARY.md) · [План](../../PLAN.md) · [Задачи](../../TASKS.md) · [Решения](decisions.md) · [Журнал](handoff.md)
