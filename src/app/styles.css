@@ -68,3 +68,31 @@ body {
   border-radius: .5rem;
   background: var(--surface);
 }
+
+.page-error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.retry-button {
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 0;
+  border-radius: .375rem;
+  background: var(--accent);
+  color: var(--surface);
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  background: #005d58;
+}
+
+.retry-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

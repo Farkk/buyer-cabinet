@@ -14,6 +14,7 @@ type PageState =
 
 export function OrderPage({ orderNumber, loadOrder }: OrderPageProps) {
   const [state, setState] = useState<PageState>({ status: 'loading' })
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -37,7 +38,7 @@ export function OrderPage({ orderNumber, loadOrder }: OrderPageProps) {
     void requestOrder()
 
     return () => controller.abort()
-  }, [orderNumber, loadOrder])
+  }, [orderNumber, loadOrder, attempt])
 
   return (
     <main className="page">
@@ -45,7 +46,12 @@ export function OrderPage({ orderNumber, loadOrder }: OrderPageProps) {
         <p className="page-message" role="status">Загружаем заявку…</p>
       )}
       {state.status === 'error' && (
-        <p className="page-message" role="alert">Не удалось загрузить заявку</p>
+        <div className="page-message page-error">
+          <p role="alert">Не удалось загрузить заявку</p>
+          <button type="button" className="retry-button" onClick={() => setAttempt(attempt => attempt + 1)}>
+            Повторить
+          </button>
+        </div>
       )}
       {state.status === 'ready' && (
         <OrderOverview number={state.order.number} payer={state.order.payer} />
