@@ -102,3 +102,65 @@
   border-inline-start: 2px solid var(--accent);
   background: var(--tint);
 }
+
+.stages {
+  padding: var(--panel-padding);
+  border-top: 1px solid var(--border);
+}
+
+.stages h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.35;
+}
+
+.stageList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+  margin: .875rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+  padding: .625rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: .375rem;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.stage[aria-current="step"] {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+
+.stageStatus {
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+.stage[aria-current="step"] .stageStatus {
+  color: var(--accent);
+  font-weight: 620;
+}
+
+.stageName {
+  font-weight: 560;
+}
+
+.stageGuidance {
+  color: var(--text);
+  font-size: .9375rem;
+}
+
+@media (width < 48rem) {
+  .stageList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

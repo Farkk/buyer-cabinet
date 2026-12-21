@@ -50,10 +50,12 @@ export type OrderSummary = {
   totalKopecks: number | null
 }
 
+export type Processing = 'received' | 'matching' | 'partial' | 'completed'
+
 export type OrderView = Billing & OrderSummary & {
   number: string
   payer: Payer
-  processing: 'received' | 'matching' | 'partial' | 'completed'
+  processing: Processing
   items: readonly OrderItem[]
   currency: 'RUB'
 }

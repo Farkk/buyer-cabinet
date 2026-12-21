@@ -1,0 +1,36 @@
+.picker {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  max-width: 100%;
+  color: var(--text);
+  font-size: .875rem;
+  font-weight: 550;
+}
+
+.picker select {
+  min-width: 0;
+  min-height: 44px;
+  padding: .5rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: .375rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.picker select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (width < 32rem) {
+  .picker {
+    flex-basis: 100%;
+  }
+
+  .picker select {
+    flex: 1;
+  }
+}

@@ -1,13 +1,15 @@
 import { useId, useState } from 'react'
-import type { Payer } from '../../domain/order'
+import type { Payer, Processing } from '../../domain/order'
+import { OrderStages } from './OrderStages'
 import styles from './OrderOverview.module.css'
 
 type OrderOverviewProps = {
   number: string
   payer: Payer
+  processing: Processing
 }
 
-export function OrderOverview({ number, payer }: OrderOverviewProps) {
+export function OrderOverview({ number, payer, processing }: OrderOverviewProps) {
   const panelId = useId()
   const headingId = useId()
   const [expanded, setExpanded] = useState(false)
@@ -53,6 +55,8 @@ export function OrderOverview({ number, payer }: OrderOverviewProps) {
         </dl>
         {payer.isFictional && <p className={styles.note}>{payer.note}</p>}
       </section>
+
+      <OrderStages processing={processing} />
     </article>
   )
 }

@@ -47,14 +47,23 @@ body {
 .masthead-inner {
   display: flex;
   align-items: center;
-  gap: .625rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
   min-height: 3.75rem;
+  padding-block: .5rem;
+}
+
+.masthead-brand {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
   font-size: 1.125rem;
   font-weight: 590;
   letter-spacing: -.03em;
 }
 
-.masthead-inner svg {
+.masthead-brand svg {
   flex: none;
 }
 
