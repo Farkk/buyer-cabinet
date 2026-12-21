@@ -164,3 +164,41 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+@media (width <= 30rem) {
+  .heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  .toggle {
+    justify-content: space-between;
+    border-radius: .375rem;
+  }
+
+  .fields,
+  .stageList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stageList {
+    gap: .25rem;
+  }
+
+  .stage {
+    gap: .125rem;
+    padding: .5rem .75rem;
+    border-color: transparent;
+  }
+
+  .stage + .stage {
+    border-top-color: var(--border);
+  }
+
+  .stage[aria-current="step"] {
+    border-color: var(--accent);
+    border-inline-start-width: 3px;
+    padding-inline-start: .625rem;
+  }
+}
