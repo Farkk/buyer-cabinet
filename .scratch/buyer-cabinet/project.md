@@ -12,7 +12,7 @@
 ## Источники
 
 - [Тестовое задание](../../materials/brief.md), [заявка](../../public/materials/order.json), [независимая сверка позиций](../../materials/positions.csv), [учебный счёт](../../public/materials/invoice-demo.pdf).
-- [Спецификация](../../SPEC.md), [словарь](../../GLOSSARY.md), [план](../../PLAN.md), [задачи](../../TASKS.md), [журнал дизайна](handoff.md).
+- [Спецификация](../../docs/agent/SPEC.md), [словарь](../../docs/agent/GLOSSARY.md), [план](../../docs/agent/PLAN.md), [задачи](../../docs/agent/TASKS.md), [журнал дизайна](handoff.md).
 - [Критерии поиска](reference-brief.md), [разбор кабинетов поставщиков](competitors.md), [тексты и значения](copy.md).
 - [Доска из десяти проектов](references.html), [источники и разбор](references.md), [вариант структуры v2](structure-v2.md) для обсуждения.
 - [Карта выбранных референсов](reference-map.md) и [план экрана](screen-plan.md) задают композицию, состояния и проверки.
