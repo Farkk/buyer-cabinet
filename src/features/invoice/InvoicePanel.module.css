@@ -1,0 +1,64 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .7fr);
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-top: 1.25rem;
+  padding: var(--panel-padding);
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--surface);
+}
+
+.heading {
+  color: var(--text);
+  font-size: .9375rem;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.amount {
+  margin-top: .375rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 670;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+
+.progress {
+  display: grid;
+  gap: .5rem;
+  min-width: 0;
+  color: var(--text);
+  font-size: .9375rem;
+}
+
+.progress strong {
+  margin-inline-start: .25rem;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.progress progress {
+  width: 100%;
+  height: .75rem;
+  accent-color: var(--accent);
+}
+
+.note {
+  grid-column: 1 / -1;
+  padding: .75rem 1rem;
+  border-inline-start: 2px solid var(--accent);
+  background: var(--tint);
+  color: var(--text);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+@media (width < 38rem) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}

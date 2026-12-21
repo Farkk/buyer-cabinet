@@ -44,15 +44,36 @@ type Billing =
   | { invoice: null; paymentStatus: null }
   | { invoice: Invoice; paymentStatus: 'unpaid' | 'paid' }
 
-export type OrderView = Billing & {
+export type OrderSummary = {
+  processedCount: number
+  totalCount: number
+  totalKopecks: number | null
+}
+
+export type OrderView = Billing & OrderSummary & {
   number: string
   payer: Payer
   processing: 'received' | 'matching' | 'partial' | 'completed'
   items: readonly OrderItem[]
-  processedCount: number
-  totalCount: number
-  totalKopecks: number | null
   currency: 'RUB'
 }
 
 export type LoadOrder = (orderNumber: string, signal: AbortSignal) => Promise<OrderView>
+
+export function summarizeOrder(items: readonly OrderItem[]): OrderSummary {
+  let processedCount = 0
+  let totalKopecks = 0
+
+  for (const item of items) {
+    if (item.status === 'matched') {
+      processedCount += 1
+      totalKopecks += item.quantity * item.unitPriceKopecks
+    }
+  }
+
+  return {
+    processedCount,
+    totalCount: items.length,
+    totalKopecks: processedCount > 0 ? totalKopecks : null,
+  }
+}

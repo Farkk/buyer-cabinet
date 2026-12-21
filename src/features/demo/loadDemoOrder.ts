@@ -1,4 +1,4 @@
-import type { LoadOrder, OrderView } from '../../domain/order'
+import { summarizeOrder, type LoadOrder, type OrderView } from '../../domain/order'
 
 type DemoOrder = Omit<Extract<OrderView, { paymentStatus: 'unpaid' | 'paid' }>, 'processing'>
 
@@ -21,9 +21,7 @@ export const loadDemoOrder: LoadOrder = async (orderNumber, signal) => {
     payer: order.payer,
     processing: 'partial',
     items: order.items,
-    processedCount: order.processedCount,
-    totalCount: order.totalCount,
-    totalKopecks: order.totalKopecks,
+    ...summarizeOrder(order.items),
     currency: order.currency,
     invoice: {
       ...order.invoice,
