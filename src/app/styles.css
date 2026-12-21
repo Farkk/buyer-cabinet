@@ -1,0 +1,70 @@
+@font-face {
+  font-family: Onest;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/Onest.ttf') format('truetype');
+}
+
+:root {
+  --surface: #fff;
+  --ink: #102126;
+  --text: #33464b;
+  --muted: #576365;
+  --border: #dce1e1;
+  --accent: #006c65;
+  --tint: #ebf8f7;
+  --edge: clamp(1rem, 3vw, 2rem);
+  --panel-padding: clamp(1rem, 3vw, 1.5rem);
+  color: var(--ink);
+  background: #f4f4f4;
+  font: 100%/1.5 Onest, 'Segoe UI', Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, p, dl, dd {
+  margin: 0;
+}
+
+body {
+  overflow-wrap: anywhere;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.masthead-inner,
+.page {
+  width: min(80rem, calc(100% - 2 * var(--edge)));
+  margin-inline: auto;
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 3.75rem;
+  font-size: 1.125rem;
+  font-weight: 590;
+  letter-spacing: -.03em;
+}
+
+.masthead-inner svg {
+  flex: none;
+}
+
+.page {
+  margin-block: var(--edge);
+}
+
+.page-message {
+  padding: var(--panel-padding);
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--surface);
+}
