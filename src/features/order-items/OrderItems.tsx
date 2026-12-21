@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { formatRubles } from '../../domain/formatRubles'
 import type { OrderView } from '../../domain/order'
 import styles from './OrderItems.module.css'
@@ -20,12 +20,36 @@ const labels = {
 
 export function OrderItems({ items }: OrderItemsProps) {
   const headingId = useId()
+  const tableId = useId()
+  const [pendingOnly, setPendingOnly] = useState(false)
+  const pendingItems = items.filter(item => item.status === 'pending')
+  const visibleItems = pendingOnly ? pendingItems : items
 
   return (
     <section className={styles.items} aria-labelledby={headingId}>
-      <h2 className={styles.heading} id={headingId}>Позиции заявки</h2>
+      <div className={styles.toolbar}>
+        <h2 className={styles.heading} id={headingId}>Позиции заявки</h2>
+        <div className={styles.filters} role="group" aria-label="Фильтр позиций">
+          <button
+            type="button"
+            aria-controls={tableId}
+            aria-pressed={!pendingOnly}
+            onClick={() => setPendingOnly(false)}
+          >
+            Все <span>{items.length}</span>
+          </button>
+          <button
+            type="button"
+            aria-controls={tableId}
+            aria-pressed={pendingOnly}
+            onClick={() => setPendingOnly(true)}
+          >
+            Ожидают подбора <span>{pendingItems.length}</span>
+          </button>
+        </div>
+      </div>
 
-      <table className={styles.table} role="table" aria-labelledby={headingId}>
+      <table className={styles.table} id={tableId} role="table" aria-labelledby={headingId}>
         <thead role="rowgroup">
           <tr role="row">
             <th scope="col" role="columnheader" className={styles.numberColumn}>№</th>
@@ -39,9 +63,13 @@ export function OrderItems({ items }: OrderItemsProps) {
         </thead>
 
         <tbody role="rowgroup">
-          {items.map(item => <OrderItemRow item={item} key={item.id} />)}
+          {visibleItems.map(item => <OrderItemRow item={item} key={item.id} />)}
         </tbody>
       </table>
+
+      {pendingOnly && visibleItems.length === 0 && (
+        <p className={styles.empty}>Нет позиций в ожидании подбора.</p>
+      )}
     </section>
   )
 }
