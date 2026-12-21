@@ -52,59 +52,6 @@ npm run preview
 
 Демо загружает учебную заявку по HTTP из статического JSON, сверяет номер, суммы строк и общий итог. Загрузчик подготавливает выбранный сценарий и показывает только подобранные к этому этапу предложения. Ссылка на готовый PDF появляется в сценарии `current`. [Загрузчик](src/features/demo/loadDemoOrder.ts) · [Учебный JSON](public/materials/order.json) · [Учебный PDF](public/materials/invoice-demo.pdf)
 
-## Публикация
-
-Демо размещено на VPS в контейнере Nginx. Nginx отдаёт файлы, Traefik направляет запросы по имени домена и обслуживает HTTPS. На VPS передаётся только содержимое `dist/`. Node.js нужен локально для сборки. Текущая опубликованная сборка соответствует коммиту [`7ce7a25`](https://github.com/Farkk/buyer-cabinet/commit/7ce7a2553f9436a7b2ac5c97efce3f310e1ea5ba).
-
-### Подготовить сборку
-
-В чистой копии выберите коммит для публикации. Для размещения в корне домена подходит базовый путь Vite по умолчанию `/`.
-
-```sh
-git rev-parse HEAD
-npm ci
-npm test
-npm run build
-```
-
-В корне `dist/` должны лежать `index.html` и `favicon.svg`, рядом каталоги `assets/` и `materials/`. Исходники и установленные зависимости остаются в рабочей копии.
-
-### Обновить демо на настроенном VPS
-
-Нужен SSH-доступ к серверу. В используемой конфигурации SSH-алиас называется `vps`, проект Docker Compose находится в `/opt/apps/buyer-cabinet`. DNS уже ведёт на VPS, Traefik направляет трафик домена в Nginx на порт 8080 через сеть Docker `proxy`.
-
-1. Из рабочей копии упакуйте сборку и распакуйте её в отдельный каталог версии на сервере. Используйте новый идентификатор коммита для каждого обновления.
-
-   ```sh
-   release=$(git rev-parse --short HEAD)
-   archive="buyer-cabinet-$release.tar.gz"
-   tar -czf "/tmp/$archive" -C dist .
-   scp "/tmp/$archive" "vps:/tmp/$archive"
-   ssh vps "cd /opt/apps/buyer-cabinet && mkdir 'releases/$release' && tar -xzf '/tmp/$archive' -C 'releases/$release'"
-   printf 'Каталог сборки: releases/%s\n' "$release"
-   ```
-
-2. На VPS сохраните копию `compose.yaml` и замените путь монтирования `./releases/СТАРЫЙ_SHA:/srv/site:ro` на `./releases/НОВЫЙ_SHA:/srv/site:ro`. Подставьте идентификатор из предыдущего шага. Проверьте конфигурацию и дождитесь запуска контейнера. Для отката восстановите предыдущий путь и повторите команды. [Параметры Docker Compose](https://docs.docker.com/reference/cli/docker/compose/up/)
-
-   ```sh
-   cd /opt/apps/buyer-cabinet
-   docker compose config --quiet
-   docker compose up -d --wait --wait-timeout 35
-   ```
-
-При публикации на другом статическом хостинге загрузите содержимое `dist/` в корень сайта и включите HTTPS. Например, в Cloudflare Pages можно загрузить папку `dist/` через Direct Upload. Доступ к исходникам для этого не нужен. [Cloudflare Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/)
-
-### Проверить публикацию
-
-Откройте HTTPS-адрес без авторизации. Проверьте прямой вход и перезагрузку для трёх значений `demo` по таблице выше. В сценарии `current` скачайте счёт и сравните его с исходным файлом. Для действующего демо ту же сверку можно выполнить из корня репозитория.
-
-```sh
-curl -fsS https://buyer-cabinet.demo.madebypavel.space/materials/invoice-demo.pdf |
-  cmp - public/materials/invoice-demo.pdf
-```
-
-В описании для проверяющего укажите HTTPS-адрес и коммит сборки. Доступ к приватному GitHub-репозиторию выдаётся отдельно.
-
 ## Возможная серверная часть
 
 В прототипе бэкенд не реализован. Для рабочей версии подойдут TypeScript и Fastify для HTTP API, PostgreSQL для заявок и закрытое объектное хранилище для PDF. Единый язык упрощает поддержку контракта с фронтендом, а транзакции PostgreSQL позволяют сохранять версию счёта вместе с её составом и суммой.
